@@ -33,16 +33,21 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Generate Gradle wrapper scripts if missing
-        working-directory: android
+      - name: Install Dart dependencies
+        run: flutter pub get
+
+      - name: Generate Android local.properties and Gradle wrapper
         run: |
+          FLUTTER_SDK=$(dirname $(dirname $(which flutter)))
+          printf "flutter.sdk=%s\n" "$FLUTTER_SDK" > android/local.properties
+          if [ -n "$ANDROID_HOME" ]; then
+            printf "sdk.dir=%s\n" "$ANDROID_HOME" >> android/local.properties
+          fi
+          cd android
           if [ ! -f gradlew ]; then
             gradle wrapper --gradle-version 8.7
           fi
           chmod +x gradlew
-
-      - name: Install Dart dependencies
-        run: flutter pub get
 
       - name: Static analysis
         run: flutter analyze
