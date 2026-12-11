@@ -1,0 +1,25 @@
+name: capcut_mvp
+description: CapCut-inspired mobile video & photo editor MVP built with Flutter + Native Media Engine (Android Media3 + iOS AVFoundation).
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.6.1
+  uuid: ^4.5.1
+  path_provider: ^2.1.5
+  image_picker: ^1.1.2
+  file_picker: ^8.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
